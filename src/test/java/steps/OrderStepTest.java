@@ -7,7 +7,7 @@ import models.Order;
 import static io.restassured.RestAssured.given;
 
 public class OrderStepTest {
-    private static final String BASE_URL = "https://stellarburgers.nomoreparties.site/api/orders";
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru/api/orders";
 
     @Step("Создание заказа c авторизацией")
     public ValidatableResponse createOrderWithToken(String token, Order order) {

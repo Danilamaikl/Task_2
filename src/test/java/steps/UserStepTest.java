@@ -7,7 +7,7 @@ import models.User;
 import static io.restassured.RestAssured.given;
 
 public class UserStepTest {
-    private static final String BASE_URL = "https://stellarburgers.nomoreparties.site/api/auth";
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru/api/auth";
 
     @Step("Создание пользователя")
     public ValidatableResponse create(User user) {
