@@ -1,12 +1,16 @@
 package order;
 
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import models.Ingredient;
+import models.Ingredients;
 import models.Order;
 import models.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import steps.IngredientsStepTest;
 import steps.OrderStepTest;
 import steps.UserStepTest;
 import user.UserGenerator;
@@ -17,9 +21,13 @@ import static org.hamcrest.Matchers.*;
 public class CreateOrderTest {
     private final UserStepTest userStep = new UserStepTest();
     private final OrderStepTest orderStep = new OrderStepTest();
+    private final IngredientsStepTest ingredientsStep = new IngredientsStepTest();
+
     private User user;
     private String token;
     private List<String> validIngredients;
+
+
 
     @BeforeEach
     public void setUp() {
@@ -27,9 +35,11 @@ public class CreateOrderTest {
         ValidatableResponse response = userStep.create(user);
         token = response.extract().path("accessToken");
 
+        Response response1 = ingredientsStep.getIngredients();
+        List<Ingredient> ingredients = response1.as(Ingredients.class).getData();
         validIngredients = Arrays.asList(
-                "61c0c5a71d1f82001bdaaa6d",
-                "61c0c5a71d1f82001bdaaa70"
+                ingredients.get(0).getId(),
+                ingredients.get(1).getId()
         );
     }
 
